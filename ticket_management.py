@@ -50,7 +50,7 @@ def add_ticket():
     
     conn.commit()
     
-    print("Ticket added successfully.")
+    print("Ticket " + name + " added successfully.")
 
 
 add_ticket()
