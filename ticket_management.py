@@ -28,8 +28,16 @@ def add_ticket():
     print("\n--- Add Ticket ---")
     
     name = input("Enter ticket name: ")
-    price = float(input("Enter ticket price: "))
-    quantity = int(input("Enter ticket quantity: "))
+    try:
+        price = float(input("Enter ticket price: "))
+    except ValueError:
+        print("Invalid price. Please enter a number.")
+        return
+    try:
+        quantity = int(input("Enter ticket quantity: "))
+    except ValueError:
+        print("Invalid quantity. Please enter an integer.")
+        return
     
     cursor.execute(
         "INSERT INTO tickets (name, price, quantity) VALUES (?, ?, ?)",
