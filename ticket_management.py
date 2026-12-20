@@ -27,7 +27,7 @@ print("Tickets table created successfully.")
 def add_ticket():
     print("\n--- Add Ticket ---")
     
-    name = input("Enter ticket name: ")
+    name = input("Enter ticket name: ").strip()
     if name == "":
         print("Ticket name cannot be empty.")
         return
