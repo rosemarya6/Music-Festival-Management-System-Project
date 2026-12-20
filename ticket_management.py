@@ -33,10 +33,16 @@ def add_ticket():
     except ValueError:
         print("Invalid price. Please enter a number.")
         return
+    if price < 0:
+        print("Price cannot be negative.")
+        return
     try:
         quantity = int(input("Enter ticket quantity: "))
     except ValueError:
         print("Invalid quantity. Please enter an integer.")
+        return
+    if quantity < 0:
+        print("Quantity cannot be negative.")
         return
     
     cursor.execute(
