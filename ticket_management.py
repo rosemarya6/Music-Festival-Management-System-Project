@@ -22,3 +22,24 @@ CREATE TABLE IF NOT EXISTS tickets (
 conn.commit()
 
 print("Tickets table created successfully.")
+
+# Function to add a ticket
+def add_ticket():
+    print("\n--- Add Ticket ---")
+    
+    name = input("Enter ticket name: ")
+    price = int(input("Enter ticket price: "))
+    quantity = int(input("Enter ticket quantity: "))
+    
+    cursor.execute(
+        "INSERT INTO tickets (name, price, quantity) VALUES (?, ?, ?)",
+        (name, price, quantity)
+    )
+    
+    conn.commit()
+    
+    print("Ticket added successfully.")
+
+
+add_ticket()
+    
