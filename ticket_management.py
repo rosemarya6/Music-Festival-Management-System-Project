@@ -28,6 +28,9 @@ def add_ticket():
     print("\n--- Add Ticket ---")
     
     name = input("Enter ticket name: ")
+    if name == "":
+        print("Ticket name cannot be empty.")
+        return
     try:
         price = float(input("Enter ticket price: "))
     except ValueError:
