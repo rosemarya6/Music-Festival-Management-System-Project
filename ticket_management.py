@@ -28,7 +28,7 @@ def add_ticket():
     print("\n--- Add Ticket ---")
     
     name = input("Enter ticket name: ")
-    price = int(input("Enter ticket price: "))
+    price = float(input("Enter ticket price: "))
     quantity = int(input("Enter ticket quantity: "))
     
     cursor.execute(
