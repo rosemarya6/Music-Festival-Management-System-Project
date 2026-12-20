@@ -43,7 +43,8 @@ def add_ticket():
         return
 
     cursor.execute(
-        "INSERT INTO tickets (name, price, quantity) VALUES (?, ?, ?)",
+        "INSERT INTO tickets (name, price, quantity) "
+        "VALUES (?, ?, ?)",
         (name, price, quantity)
     )
     
