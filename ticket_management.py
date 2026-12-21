@@ -83,7 +83,7 @@ def update_ticket():
             (ticket_id,)
         )
         
-        ticket = cursor.fetchall()
+        ticket = cursor.fetchone()
         
         if ticket:
             name = input("Enter new ticket name: ").strip()
