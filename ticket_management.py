@@ -168,4 +168,8 @@ def ticket_management():
             break
         else:
             print("Invalid option. Please try again.")
-ticket_management()
+
+if __name__ == "__main__":
+    ticket_management()
+    conn.close()
+    print("Database connection closed.")
