@@ -28,3 +28,18 @@ def add_performer():
     print(f"Performer ID: {next_id}")
 
     next_id += 1
+    
+#2 View all performers
+def view_performers():
+    print("\n--- View Performers ---")
+    
+    if len(performers) == 0:
+        print("No performers currently stored.")
+
+    else:
+        for performer_id, details in performers.items():
+
+            print(f"\nPerformer ID: {performer_id}")
+            print(f"Name: {details['name']}")
+            print(f"Genre: {details['genre']}")
+            print(f"Contact: {details['contact']}")
