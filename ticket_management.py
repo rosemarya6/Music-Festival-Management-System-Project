@@ -52,6 +52,21 @@ def add_ticket():
     
     print("Ticket " + name + " added successfully.")
 
-
-add_ticket()
+# Function to view all tickets
+def view_tickets():
+    print("\n--- View Tickets ---")
     
+    cursor.execute("SELECT * FROM tickets")
+    tickets = cursor.fetchone()
+    
+    if not tickets:
+        print("No tickets available.")
+    else:
+        for ticket in tickets:
+            print("--------------------------")
+            print(f"Ticket ID: {ticket[0]}")
+            print(f"Name: {ticket[1]}")
+            print(f"Price: ${ticket[2]:.2f}")
+            print(f"Quantity Available: {ticket[3]}")
+            
+view_tickets()
