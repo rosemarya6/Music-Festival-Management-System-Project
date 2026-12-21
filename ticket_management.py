@@ -94,11 +94,19 @@ def update_ticket():
                 print("Please enter valid ticket details.")
                 return
             
+            cursor.execute(
+                "UPDATE tickets SET name = ?, price = ?, quantity = ? WHERE ticket_id = ?",
+                (name, price, quantity, ticket_id)
+            )
+            
+            conn.commit()
+            
+            print(f"Ticket '{name}' updated successfully.")
+            
         else:
             print("Ticket ID not found.")
+            
     except ValueError:
         print("Please enter valid details.")
-        
+
 update_ticket()
-                
-                
