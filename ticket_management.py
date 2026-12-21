@@ -69,6 +69,6 @@ def view_tickets():
             print(f"Price: ${ticket[2]:.2f}")
             print(f"Quantity Available: {ticket[3]}")
         print("--------------------------")
-        print(f"Total ticket types: {tickets}")
+        print(f"Total ticket types: {len(tickets)}")
             
 view_tickets()
