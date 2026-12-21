@@ -127,7 +127,7 @@ def delete_ticket():
             confirm = input(f"Are you sure you want to delete ticket ID {ticket_id}? (yes/no): ")
             if confirm.lower() == "yes":
                 cursor.execute(
-                    "DELETE FROM ticket WHERE ticket_id = ?",
+                    "DELETE FROM tickets WHERE ticket_id = ?",
                     (ticket_id,)
                 )
                 conn.commit()
