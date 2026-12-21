@@ -139,4 +139,33 @@ def delete_ticket():
             
     except ValueError:
         print("Please enter a valid ticket ID.")
-delete_ticket()
+
+# Main menu for ticket management
+def ticket_management():
+    
+    while True:
+        print("\n==============================")
+        print(" MUSIC FESTIVAL TICKET MANAGEMENT ")
+        print("==============================")
+        print("1. Add Ticket")
+        print("2. View Tickets")
+        print("3. Update Ticket")
+        print("4. Delete Ticket")
+        print("5. Exit")
+        
+        choice = input("Enter an option (1-5): ")
+        
+        if choice == "1":
+            add_ticket()
+        elif choice == "2":
+            view_tickets()
+        elif choice == "3":
+            update_ticket()
+        elif choice == "4":
+            delete_ticket()
+        elif choice == "5":
+            print("Exiting Ticket Management System.")
+            break
+        else:
+            print("Invalid option. Please try again.")
+ticket_management()
