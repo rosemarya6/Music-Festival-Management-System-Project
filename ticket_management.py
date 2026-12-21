@@ -71,4 +71,33 @@ def view_tickets():
         print("--------------------------")
         print(f"Total ticket types: {len(tickets)}")
             
-view_tickets()
+# Function to update a ticket
+def update_ticket():
+    print("\n--- Update Ticket ---")
+    
+    try:
+        ticket_id = int(input("Enter ticket ID to update: "))
+        
+        cursor.execute(
+            "SELECT * FROM tickets WHERE ticket_id = ?",
+            (ticket_id,)
+        )
+        
+        ticket = cursor.fetchall()
+        
+        if ticket:
+            name = input("Enter new ticket name: ").strip()
+            price = float(input("Enter new ticket price (£): "))
+            quantity = int(input("Enter new ticket quantity: "))
+            
+            if ticket:
+                print("Ticket found.")
+                print("Current ticket name:", ticket[1])
+            else:
+                print("Ticket ID not found.")
+    except ValueError:
+        print("Please enter valid details.")
+        
+update_ticket()
+                
+                
