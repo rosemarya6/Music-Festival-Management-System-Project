@@ -118,3 +118,7 @@ def main_menu():
             break
         else:
             print("Invalid option. Please try again.")
+            
+# Run the program
+if __name__ == "__main__":
+    main_menu()
