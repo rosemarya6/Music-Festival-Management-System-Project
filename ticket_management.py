@@ -109,4 +109,34 @@ def update_ticket():
     except ValueError:
         print("Please enter valid details.")
 
-update_ticket()
+# Function to delete a ticket
+def delete_ticket():
+    print("\n--- Delete Ticket ---")
+    
+    try:
+        ticket_id = int(input("Enter ticket ID to delete: "))
+        
+        cursor.execute(
+            "SELECT * FROM tickets WHERE ticket_id = ?",
+            (ticket_id,)
+        )
+        
+        ticket = cursor.fetchone()
+        
+        if ticket:
+            confirm = input(f"Are you sure you want to delete ticket ID {ticket_id}? (yes/no): ")
+            if confirm.lower() == "yes":
+                cursor.execute(
+                    "DELETE FROM ticket WHERE ticket_id = ?",
+                    (ticket_id,)
+                )
+                conn.commit()
+                print("Ticket deleted successfully.")
+            else:
+                print("Deletion cancelled.")
+        else:
+            print("Ticket ID not found.")
+            
+    except ValueError:
+        print("Please enter a valid ticket ID.")
+delete_ticket()
