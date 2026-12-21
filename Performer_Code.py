@@ -92,3 +92,29 @@ def delete_performer():
         print(f"\nPerformer with ID {performer_id} deleted successfully!")
     else:
         print("Performer not found.")
+        
+# 5. Main menu
+def main_menu():
+    while True:
+        print("\n--- Performer Management System ---")
+        print("1. Add Performer")
+        print("2. View Performers")
+        print("3. Update Performer")
+        print("4. Delete Performer")
+        print("5. Exit")
+
+        choice = input("Select an option: ")
+
+        if choice == "1":
+            add_performer()
+        elif choice == "2":
+            view_performers()
+        elif choice == "3":
+            update_performer()
+        elif choice == "4":
+            delete_performer()
+        elif choice == "5":
+            print("Exiting the program.")
+            break
+        else:
+            print("Invalid option. Please try again.")
