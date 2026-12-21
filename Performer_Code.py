@@ -43,3 +43,37 @@ def view_performers():
             print(f"Name: {details['name']}")
             print(f"Genre: {details['genre']}")
             print(f"Contact: {details['contact']}")
+            
+#3 Update a performer
+def update_performer():
+    print("\n--- Update Performer ---")
+
+    performer_id = input("Enter performer ID to update: ")
+
+    if not performer_id.isdigit():
+        print("Please enter a valid ID.")
+        return
+
+    performer_id = int(performer_id)
+
+    if performer_id not in performers:
+        print("Performer not found.")
+        return
+
+    print(f"\nUpdating performer with ID: {performer_id}")
+
+    name = input("Enter new name (or press Enter to keep current): ")
+    genre = input("Enter new genre (or press Enter to keep current): ")
+    contact = input("Enter new contact details (or press Enter to keep current): ")
+
+    if name:
+        performers[performer_id]["name"] = name
+    if genre:
+        performers[performer_id]["genre"] = genre
+    if contact:
+        performers[performer_id]["contact"] = contact
+
+    print(f"\nPerformer with ID {performer_id} updated successfully!")
+    
+        
+    
