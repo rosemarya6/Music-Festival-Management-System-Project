@@ -90,11 +90,12 @@ def update_ticket():
             price = float(input("Enter new ticket price (£): "))
             quantity = int(input("Enter new ticket quantity: "))
             
-            if ticket:
-                print("Ticket found.")
-                print("Current ticket name:", ticket[1])
-            else:
-                print("Ticket ID not found.")
+            if not name or price < 0 or quantity < 0:
+                print("Please enter valid ticket details.")
+                return
+            
+        else:
+            print("Ticket ID not found.")
     except ValueError:
         print("Please enter valid details.")
         
