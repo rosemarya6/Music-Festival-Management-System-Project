@@ -1,16 +1,6 @@
 
-import sys
-from pathlib import Path
-
 import pytest
-
-
-PROJECT_DIR = Path(__file__).resolve().parent
-if str(PROJECT_DIR) not in sys.path:
-    sys.path.insert(0, str(PROJECT_DIR))
-
-performer = __import__("performer")
-
+import Performer_Code as performer
 
 # Reset performer data before every test
 @pytest.fixture(autouse=True)
