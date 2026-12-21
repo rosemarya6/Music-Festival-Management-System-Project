@@ -75,5 +75,20 @@ def update_performer():
 
     print(f"\nPerformer with ID {performer_id} updated successfully!")
     
-        
-    
+#4 Delete a performer
+def delete_performer():
+    print("\n--- Delete Performer ---")
+
+    performer_id = input("Enter performer ID to delete: ")
+
+    if not performer_id.isdigit():
+        print("Please enter a valid ID.")
+        return
+
+    performer_id = int(performer_id)
+
+    if performer_id in performers:
+        del performers[performer_id]
+        print(f"\nPerformer with ID {performer_id} deleted successfully!")
+    else:
+        print("Performer not found.")
