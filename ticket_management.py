@@ -57,7 +57,7 @@ def view_tickets():
     print("\n--- View Tickets ---")
     
     cursor.execute("SELECT * FROM tickets")
-    tickets = cursor.fetchone()
+    tickets = cursor.fetchall()
     
     if not tickets:
         print("No tickets available.")
