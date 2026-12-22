@@ -1,5 +1,12 @@
 def add_stage(stages, name, capacity, location):
-    pass
+    new_stage = {
+        "name": name,
+        "capacity": capacity,
+        "location": location
+    }
+
+    stages.append(new_stage)
+    return new_stage
 
 
 def view_stages(stages):
