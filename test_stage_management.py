@@ -25,3 +25,13 @@ def test_add_stage_with_empty_name():
         assert str(e) == "Stage name cannot be empty."
     else:
         assert False, "Expected ValueError for empty stage name"
+        
+# Test for adding a stage with a negative capacity
+def test_add_stage_with_negative_capacity():
+    stages = []
+    try:
+        stage_management.add_stage(stages, "Main Stage", -100, "North Field")
+    except ValueError as e:
+        assert str(e) == "Stage capacity must be a positive number."
+    else:
+        assert False, "Expected ValueError for negative stage capacity"
