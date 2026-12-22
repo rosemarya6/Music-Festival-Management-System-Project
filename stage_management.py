@@ -1,13 +1,18 @@
 def add_stage(stages, name, capacity, location):
+    # Validate stage name
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("Stage name cannot be empty.")
+
+    # Create a new stage record
     new_stage = {
         "name": name,
         "capacity": capacity,
         "location": location
     }
 
+    # Store the new stage in the stages list
     stages.append(new_stage)
     return new_stage
-
 
 def view_stages(stages):
     pass
