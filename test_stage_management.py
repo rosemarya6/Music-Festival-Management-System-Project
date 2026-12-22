@@ -15,3 +15,13 @@ def test_add_valid_stage():
     assert result["capacity"] == 5000
     assert result["location"] == "North Field"
     assert len(stages) == 1
+    
+# Test for adding a stage with an empty name
+def test_add_stage_with_empty_name():
+    stages = []
+    try:
+        stage_management.add_stage(stages, "", 5000, "North Field")
+    except ValueError as e:
+        assert str(e) == "Stage name cannot be empty."
+    else:
+        assert False, "Expected ValueError for empty stage name"
