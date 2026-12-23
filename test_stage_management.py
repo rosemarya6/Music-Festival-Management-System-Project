@@ -61,3 +61,34 @@ def test_add_stage_with_duplicate_name():
         assert str(e) == "Stage with name 'Main Stage' already exists."
     else:
         assert False, "Expected ValueError for duplicate stage name"
+
+# Test for viewing an empty stages list
+def test_view_stages_empty():
+    stages = []
+    assert stage_management.view_stages(stages) == []
+
+
+# Test for viewing existing stages
+def test_view_existing_stages():
+    stages = [
+        {"name": "Main Stage", "capacity": 5000, "location": "North Field"},
+        {"name": "Side Stage", "capacity": 2000, "location": "South Field"}
+    ]
+
+    result = stage_management.view_stages(stages)
+
+    assert len(result) == 2
+    assert result[0]["name"] == "Main Stage"
+    assert result[1]["name"] == "Side Stage"
+
+
+# Test for returning a separate list
+def test_view_stages_returns_copy():
+    stages = [
+        {"name": "Main Stage", "capacity": 5000, "location": "North Field"}
+    ]
+
+    result = stage_management.view_stages(stages)
+
+    assert result == stages
+    assert result is not stages
