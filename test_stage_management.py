@@ -92,3 +92,22 @@ def test_view_stages_returns_copy():
 
     assert result == stages
     assert result is not stages
+    
+# Test for updating an existing stage
+def test_update_existing_stage():
+    stages = []
+
+    stage_management.add_stage(
+        stages, "Main Stage", 3000, "North Field"
+    )
+
+    result = stage_management.update_stage(
+        stages, "Main Stage", 3000, "East Field"
+    )
+
+    assert result["name"] == "Main Stage"
+    assert result["capacity"] == 3000
+    assert result["location"] == "West Field"
+
+    assert stages[0]["capacity"] == 3000
+    assert stages[0]["location"] == "West Field"
