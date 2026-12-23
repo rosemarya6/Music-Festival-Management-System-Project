@@ -7,6 +7,10 @@ def add_stage(stages, name, capacity, location):
     if not isinstance(capacity, (int, float)) or capacity <= 0:
         raise ValueError("Stage capacity must be a positive number.")
 
+    # Validate stage location
+    if not isinstance(location, str) or not location.strip():
+        raise ValueError("Stage location cannot be empty.")
+
     # Create a new stage record
     new_stage = {
         "name": name,
