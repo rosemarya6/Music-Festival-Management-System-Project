@@ -27,15 +27,18 @@ def add_stage(stages, name, capacity, location):
     stages.append(new_stage)
     return new_stage
 
-
 def view_stages(stages):
     # Return a copy of the stages list
     return list(stages)
 
-
 def update_stage(stages, name, new_capacity, new_location):
-    pass
-
+    # Find the stage by name
+    for stage in stages:
+        if stage["name"] == name:
+            # Update the stage's capacity and location
+            stage["capacity"] = new_capacity
+            stage["location"] = new_location
+            return stage
 
 def delete_stage(stages, name):
     pass
