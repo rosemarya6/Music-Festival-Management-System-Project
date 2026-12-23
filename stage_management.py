@@ -11,6 +11,11 @@ def add_stage(stages, name, capacity, location):
     if not isinstance(location, str) or not location.strip():
         raise ValueError("Stage location cannot be empty.")
 
+    # Check for duplicate stage names
+    for stage in stages:
+        if stage["name"] == name:
+            raise ValueError(f"Stage with name '{name}' already exists.")
+
     # Create a new stage record
     new_stage = {
         "name": name,
@@ -21,6 +26,7 @@ def add_stage(stages, name, capacity, location):
     # Store the new stage in the stages list
     stages.append(new_stage)
     return new_stage
+
 
 def view_stages(stages):
     pass
