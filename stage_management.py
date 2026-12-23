@@ -32,6 +32,14 @@ def view_stages(stages):
     return list(stages)
 
 def update_stage(stages, name, new_capacity, new_location):
+    # Validate the new capacity
+    if not isinstance(new_capacity, (int, float)) or new_capacity <= 0:
+        raise ValueError("Stage capacity must be a positive number.")
+
+    # Validate the new location
+    if not isinstance(new_location, str) or not new_location.strip():
+        raise ValueError("Stage location cannot be empty.")
+
     # Find the stage by name
     for stage in stages:
         if stage["name"] == name:
