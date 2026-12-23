@@ -167,3 +167,45 @@ def test_delete_existing_stage():
 
     assert len(remaining_stages) == 1
     assert remaining_stages[0]["name"] == "Side Stage"
+    
+# Test for updating a nonexistent stage
+def test_update_nonexistent_stage():
+    stages = []
+
+    try:
+        stage_management.update_stage(
+            stages, "Nonexistent Stage", 3000, "West Field"
+        )
+    except ValueError as e:
+        assert str(e) == "Stage with name 'Nonexistent Stage' does not exist."
+    else:
+        assert False, "Expected ValueError for updating a nonexistent stage"
+
+
+# Test for updating a stage with an empty name
+def test_update_stage_with_invalid_name():
+    stages = []
+
+    stage_management.add_stage(
+        stages, "Main Stage", 5000, "North Field"
+    )
+
+    try:
+        stage_management.update_stage(
+            stages, "", 6000, "East Field"
+        )
+    except ValueError as e:
+        assert str(e) == "Stage with name '' does not exist."
+    else:
+        assert False, "Expected ValueError for invalid stage name"
+        
+# Test for deleting a nonexistent stage
+def test_delete_nonexistent_stage():
+    stages = []
+
+    try:
+        stage_management.delete_stage(stages, "Nonexistent Stage")
+    except ValueError as e:
+        assert str(e) == "Stage with name 'Nonexistent Stage' does not exist."
+    else:
+        assert False, "Expected ValueError for deleting a nonexistent stage"
