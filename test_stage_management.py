@@ -45,3 +45,19 @@ def test_add_stage_with_empty_location():
         assert str(e) == "Stage location cannot be empty."
     else:
         assert False, "Expected ValueError for empty stage location"
+        
+# Test for adding a stage with a duplicate name
+def test_add_stage_with_duplicate_name():
+    stages = []
+    stage_management.add_stage(
+        stages, "Main Stage", 5000, "North Field"
+    )
+
+    try:
+        stage_management.add_stage(
+            stages, "Main Stage", 3000, "South Field"
+        )
+    except ValueError as e:
+        assert str(e) == "Stage with name 'Main Stage' already exists."
+    else:
+        assert False, "Expected ValueError for duplicate stage name"
