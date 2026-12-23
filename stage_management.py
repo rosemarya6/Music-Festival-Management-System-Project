@@ -48,9 +48,16 @@ def update_stage(stages, name, new_capacity, new_location):
             stage["location"] = new_location
             return stage
 
+    # Raise an error if the stage does not exist
+    raise ValueError(f"Stage with name '{name}' does not exist.")
+
+
 def delete_stage(stages, name):
     # Find the stage by name and remove it from the list
     for i, stage in enumerate(stages):
         if stage["name"] == name:
             del stages[i]
             return True
+
+    # Raise an error if the stage does not exist
+    raise ValueError(f"Stage with name '{name}' does not exist.")
