@@ -102,7 +102,7 @@ def test_update_existing_stage():
     )
 
     result = stage_management.update_stage(
-        stages, "Main Stage", 3000, "East Field"
+        stages, "Main Stage", 3000, "West Field"
     )
 
     assert result["name"] == "Main Stage"
@@ -111,3 +111,36 @@ def test_update_existing_stage():
 
     assert stages[0]["capacity"] == 3000
     assert stages[0]["location"] == "West Field"
+    
+# Test for updating a stage with invalid capacity
+def test_update_stage_with_invalid_capacity():
+    stages = []
+    stage_management.add_stage(
+        stages, "Main Stage", 50, "North Field"
+    )
+
+    try:
+        stage_management.update_stage(
+            stages, "Main Stage", -1, "East Field"
+        )
+    except ValueError as e:
+        assert str(e) == "Stage capacity must be a positive number."
+    else:
+        assert False, "Expected ValueError for invalid capacity"
+
+
+# Test for updating a stage with an invalid location
+def test_update_stage_with_invalid_location():
+    stages = []
+    stage_management.add_stage(
+        stages, "Main Stage", 50, "North Field"
+    )
+
+    try:
+        stage_management.update_stage(
+            stages, "Main Stage", 60, ""
+        )
+    except ValueError as e:
+        assert str(e) == "Stage location cannot be empty."
+    else:
+        assert False, "Expected ValueError for invalid location"
