@@ -49,4 +49,8 @@ def update_stage(stages, name, new_capacity, new_location):
             return stage
 
 def delete_stage(stages, name):
-    pass
+    # Find the stage by name and remove it from the list
+    for i, stage in enumerate(stages):
+        if stage["name"] == name:
+            del stages[i]
+            return True
