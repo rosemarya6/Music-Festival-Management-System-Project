@@ -144,3 +144,26 @@ def test_update_stage_with_invalid_location():
         assert str(e) == "Stage location cannot be empty."
     else:
         assert False, "Expected ValueError for invalid location"
+        
+# Test for deleting an existing stage
+def test_delete_existing_stage():
+    stages = []
+
+    stage_management.add_stage(
+        stages, "Main Stage", 5000, "North Field"
+    )
+
+    stage_management.add_stage(
+        stages, "Side Stage", 2000, "South Field"
+    )
+
+    # Delete the Main Stage
+    result = stage_management.delete_stage(stages, "Main Stage")
+
+    # Verify successful deletion
+    assert result is True
+
+    remaining_stages = stage_management.view_stages(stages)
+
+    assert len(remaining_stages) == 1
+    assert remaining_stages[0]["name"] == "Side Stage"
