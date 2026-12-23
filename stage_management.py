@@ -29,7 +29,8 @@ def add_stage(stages, name, capacity, location):
 
 
 def view_stages(stages):
-    pass
+    # Return a copy of the stages list
+    return list(stages)
 
 
 def update_stage(stages, name, new_capacity, new_location):
