@@ -392,3 +392,126 @@ def remove_performance():
         
     else:
         print("Schedule ID not found.")
+        
+# Main Menu
+
+def main_menu():
+    
+    while True:
+        
+        print("\n================================")
+        print("       EVENT MANAGEMENT SYSTEM")
+        print("================================")
+        
+        print("1. Performer Management")
+        print("2. Stage Management")
+        print("3. Schedule Performances")
+        print("4. Exit")
+        
+        choice = input("\nEnter your choice (1-4): ")
+        
+        #Performer Menu
+        if choice == "1":
+        
+            while True:
+        
+                print("\n===== PERFORMER MANAGEMENT =====")
+                print("1. Add Performer")
+                print("2. View Performers")
+                print("3. Update Performer")
+                print("4. Delete Performer")
+                print("5. Back to Main Menu")
+        
+                option = input("Enter choice: ")
+        
+                if option == "1":
+                    add_performer()
+        
+                elif option == "2":
+                    view_performers()
+        
+                elif option == "3":
+                    update_performer()
+        
+                elif option == "4":
+                    delete_performer()
+        
+                elif option == "5":
+                    break
+        
+                else:
+                    print("Invalid choice.")
+                    
+        # Stage Menu
+        elif choice == "2":
+        
+            while True:
+        
+                print("\n===== STAGE MANAGEMENT =====")
+                print("1. Add Stage")
+                print("2. View Stages")
+                print("3. Update Stage")
+                print("4. Delete Stage")
+                print("5. Back to Main Menu")
+        
+                option = input("Enter choice: ")
+        
+                if option == "1":
+                    add_stage()
+        
+                elif option == "2":
+                    view_stages()
+        
+                elif option == "3":
+                    update_stage()
+        
+                elif option == "4":
+                    delete_stage()
+        
+                elif option == "5":
+                    break
+        
+                else:
+                    print("Invalid choice.")
+                    
+        # Schedule Menu
+        elif choice == "3":
+        
+            while True:
+        
+                print("\n===== SCHEDULE PERFORMANCES =====")
+                print("1. Add Performance")
+                print("2. View Schedule")
+                print("3. Remove Performance")
+                print("4. Back to Main Menu")
+        
+                option = input("Enter choice: ")
+        
+                if option == "1":
+                    add_performance()
+        
+                elif option == "2":
+                    view_schedule()
+        
+                elif option == "3":
+                    remove_performance()
+        
+                elif option == "4":
+                    break
+        
+                else:
+                    print("Invalid choice.")
+                    
+        elif choice == "4":
+            print("Exiting the program.")
+            break
+        
+        else:
+            print("Invalid choice. Please select a valid option.")
+            
+#Run Program
+if __name__ == "__main__":
+    main_menu()
+from datetime import datetime
+        
+
