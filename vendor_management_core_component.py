@@ -12,3 +12,11 @@ def add_vendor():
     print("Location", location) 
     
 #Deleting a vendor 
+def delete_vendor():
+    name = input ("Enter vendor name to delete: ")
+    if name not in vendors:
+        del vendors[name]
+        print("Vendor deleted successfully.")
+        
+    else:
+        print("Vendor not found.")
