@@ -367,3 +367,28 @@ def view_schedule():
         print("End Time:", details["end_time"])
         
         print("-----------------------------")
+        
+# deleting a scheduled performance
+
+def remove_performance():
+    
+    view_schedule()
+    
+    if not schedule:
+        return
+    
+    try:
+        performance_id = int(input("\nEnter schedule ID to remove: "))
+        
+    except ValueError:
+        print("Invalid input. Please enter a valid schedule ID.")
+        return
+    
+    if performance_id in schedule:
+        
+        del schedule[performance_id]
+        
+        print("Performance removed successfully.")
+        
+    else:
+        print("Schedule ID not found.")
