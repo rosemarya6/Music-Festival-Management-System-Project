@@ -28,4 +28,18 @@ def add_performer():
     print("Performer ID:", next_performer_id)
     next_performer_id += 1
     
+#viewing performers
+
+def view_performers():
+    if not performers:
+        print("No performers available.")
+        return
+
+    print("\n===== PERFORMERS =====")
+    
+    for performer_id, details in performers.items():
+        print("\nPerformer ID:", performer_id)
+        print("Name:", details["name"])
+        print("Genre:", details["genre"])
+        print("Contact:", details["contact"])
     
