@@ -174,7 +174,7 @@ def update_stage():
         
         stages[stage_id] = {
             "stage_name": stage_name or stages[stage_id]["stage_name"],
-            "capacity": capacity or stages[stage_id]["capacity"],
+            "capacity": capactity or stages[stage_id]["capacity"],
             "location": location or stages[stage_id]["location"]
         }
         
