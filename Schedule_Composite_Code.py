@@ -210,3 +210,42 @@ def delete_stage():
     else:
         print("Stage not found.")
         
+# Scheduling Performances
+
+def check_conflicts(performer_id, stage_id, date, start_time, end_time):
+
+    start = datetime.strptime(start_time, "%H:%M")
+    end = datetime.strptime(end_time, "%H:%M")
+
+    if end <= start:
+        return ["End time must be after start time."]
+
+    conflicts = []
+
+    for performance in schedule.values():
+
+        if performance["date"] != date:
+            continue
+
+        existing_start = datetime.strptime(
+            performance["start_time"], "%H:%M"
+        )
+
+        existing_end = datetime.strptime(
+            performance["end_time"], "%H:%M"
+        )
+
+        # Check if performance times overlap
+        overlap = start < existing_end and end > existing_start
+
+        if overlap:
+
+            if performance["performer_id"] == performer_id:
+                conflicts.append("Performer is already booked.")
+
+            if performance["stage_id"] == stage_id:
+                conflicts.append("Stage is already occupied.")
+
+    return conflicts
+
+        
