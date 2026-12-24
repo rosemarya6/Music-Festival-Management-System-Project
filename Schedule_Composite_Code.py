@@ -287,4 +287,18 @@ def add_performance():
     start_time = input("Enter start time (HH:MM): ")
     end_time = input("Enter end time (HH:MM): ")
     
+# Validate date and time formats
+    try:
+        datetime.strptime(date, "%Y-%m-%d")
+        datetime.strptime(start_time, "%H:%M")
+        datetime.strptime(end_time, "%H:%M")
+    
+    except ValueError:
+        print("Invalid date or time format. Please use the specified formats.")
+        return
+    
+    if end_time <= start_time:
+        print("End time must be after start time.")
+        return
+    
     
