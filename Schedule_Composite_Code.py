@@ -248,4 +248,43 @@ def check_conflicts(performer_id, stage_id, date, start_time, end_time):
 
     return conflicts
 
+# Scheduling a performance
+
+def add_performance():
+    global next_schedule_id
+
+    if not performers:
+        print("No performers available. Please add performers first.")
+        return
+
+    if not stages:
+        print("No stages available. Please add stages first.")
+        return
+
+    print("\n===== AVAILABLE PERFORMERS =====")
+    view_performers()
+    
+    print("\n===== AVAILABLE STAGES =====")
+    view_stages()
+    
+    try:
+        performer_id = int(input("\nEnter performer ID to schedule: "))
+        stage_id = int(input("Enter stage ID for the performance: "))
         
+    except ValueError:
+        print("Invalid input. Please enter valid IDs.")
+        return
+    
+    if performer_id not in performers:
+        print("Performer does not exist. Please add the performer first.")
+        return
+
+    if stage_id not in stages:
+        print("Stage does not exist. Please add the stage first.")
+        return
+    
+    date = input("Enter performance date (YYYY-MM-DD): ")
+    start_time = input("Enter start time (HH:MM): ")
+    end_time = input("Enter end time (HH:MM): ")
+    
+    
