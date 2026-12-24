@@ -318,3 +318,17 @@ def add_performance():
             
         return
     
+ # Store the performance in the schedule
+        schedule[next_schedule_id] = {
+        "performer_id": performer_id,
+        "stage_id": stage_id,
+        "date": date,
+        "start_time": start_time,
+        "end_time": end_time
+    }
+    
+    print("\nPerformance scheduled successfully.")
+    print("Schedule ID:", next_schedule_id)
+    
+    next_schedule_id += 1
+    
