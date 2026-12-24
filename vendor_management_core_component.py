@@ -14,7 +14,7 @@ def add_vendor():
 #Deleting a vendor 
 def delete_vendor():
     name = input ("Enter vendor name to delete: ")
-    if name not in vendors:
+    if name in vendors:
         del vendors[name]
         print("Vendor deleted successfully.")
         
