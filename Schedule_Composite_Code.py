@@ -10,7 +10,7 @@ next_performer_id = 1
 next_stage_id = 1
 next_schedule_id = 1
 
-#Performer Management
+# Performer Management
 
 def add_performer():
     global next_performer_id
@@ -28,7 +28,7 @@ def add_performer():
     print("Performer ID:", next_performer_id)
     next_performer_id += 1
     
-#viewing performers
+# viewing performers
 
 def view_performers():
     if not performers:
@@ -42,4 +42,31 @@ def view_performers():
         print("Name:", details["name"])
         print("Genre:", details["genre"])
         print("Contact:", details["contact"])
+        
+# Updating performers
+
+def update_performer():
+    
+    view_performers()
+    
+    try:
+        performer_id = int(input("Enter performer ID to update: "))
+        
+    except ValueError:
+        print("Invalid input. Please enter a valid performer ID.")
+        return
+    
+    if performer_id not in performers:
+        print("Performer not found.")
+        return
+    
+    if performer_id in performers:
+        
+        performers[performer_id]["name"] = input("Enter new name (leave blank to keep current): ") or performers[performer_id]["name"]
+        performers[performer_id]["genre"] = input("Enter new genre (leave blank to keep current): ") or performers[performer_id]["genre"]
+        performers[performer_id]["contact"] = input("Enter new contact information (leave blank to keep current): ") or performers[performer_id]["contact"]
+        
+        print("Performer updated successfully.")
+        
+
     
