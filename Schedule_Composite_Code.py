@@ -125,3 +125,5 @@ def add_stage():
     print("Stage ID:", next_stage_id)
     
     next_stage_id += 1
+    
+# Viewing stages
