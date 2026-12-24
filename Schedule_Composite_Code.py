@@ -160,9 +160,9 @@ def update_stage():
         stage_name = input("Enter new stage name (leave blank to keep current): ")
         
         try:
-            capactity = int(input("Enter new capacity (leave blank to keep current): ") or stages[stage_id]["capacity"])
+            capacity = int(input("Enter new capacity (leave blank to keep current): ") or stages[stage_id]["capacity"])
              
-            if capactity <= 0:
+            if capacity <= 0:
                 print("Capacity must be greater than 0.")
                 return
             
@@ -174,11 +174,38 @@ def update_stage():
         
         stages[stage_id] = {
             "stage_name": stage_name or stages[stage_id]["stage_name"],
-            "capacity": capactity or stages[stage_id]["capacity"],
+            "capacity": capacity,
             "location": location or stages[stage_id]["location"]
         }
         
         print("Stage updated successfully.")
+        
+    else:
+        print("Stage not found.")
+        
+# Deleting stages
+
+def delete_stage():
+    
+    view_stages()
+    
+    try:
+        stage_id = int(input("\nEnter stage ID to delete: "))
+  
+    except ValueError:
+            print("Invalid ID. Please enter a valid stage ID.")
+            return
+        
+    if stage_id in stages:
+
+        # prevent deletion if stage is scheduled
+        for performance in schedule.values():
+            if performance["stage_id"] == stage_id:
+                print("Cannot delete stage. It is scheduled for a performance.")
+                return
+
+        del stages[stage_id]
+        print("Stage deleted successfully.")
         
     else:
         print("Stage not found.")
