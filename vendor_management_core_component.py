@@ -21,5 +21,13 @@ def delete_vendor():
     else:
         print("Vendor not found.")
         
+def view_vendor():
+    if len(vendors) > 0:
+        print("There are no vendors to view")
+    
+    for name in vendors:
+        print(name, "|", vendors[name]["food"])
+    
+        
 
               
