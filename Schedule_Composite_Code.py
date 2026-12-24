@@ -141,3 +141,45 @@ def view_stages():
         print("Stage Name:", details["stage_name"])
         print("Capacity:", details["capacity"])
         print("Location:", details["location"])
+        
+# Updating stages
+
+def update_stage():
+    
+    view_stages()
+    
+    try:
+        stage_id = int(input("\nEnter stage ID to update: "))
+        
+    except ValueError:
+        print("Invalid ID. Please enter a valid stage ID.")
+        return
+    
+    if stage_id in stages:
+        
+        stage_name = input("Enter new stage name (leave blank to keep current): ")
+        
+        try:
+            capactity = int(input("Enter new capacity (leave blank to keep current): ") or stages[stage_id]["capacity"])
+             
+            if capactity <= 0:
+                print("Capacity must be greater than 0.")
+                return
+            
+        except ValueError:
+            print("Invalid input. Please enter a valid number for capacity.")
+            return
+        
+        location = input("Enter new location (leave blank to keep current): ")
+        
+        stages[stage_id] = {
+            "stage_name": stage_name or stages[stage_id]["stage_name"],
+            "capacity": capacity or stages[stage_id]["capacity"],
+            "location": location or stages[stage_id]["location"]
+        }
+        
+        print("Stage updated successfully.")
+        
+    else:
+        print("Stage not found.")
+        
