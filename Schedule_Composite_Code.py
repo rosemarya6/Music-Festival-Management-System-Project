@@ -24,7 +24,7 @@ def add_performer():
         'contact': contact
     }
     
-    print("Performer successfull added")
+    print("Performer successfully added")
     print("Performer ID:", next_performer_id)
     next_performer_id += 1
     
@@ -68,5 +68,29 @@ def update_performer():
         
         print("Performer updated successfully.")
         
-
+# Deleting performers
     
+def delete_performer():
+    
+    view_performers()
+    
+    try:
+        performer_id = int(input("Enter performer ID to delete: "))
+        
+    except ValueError:
+        print("Invalid input. Please enter a valid performer ID.")
+        return
+    
+    if performer_id in performers:
+
+        # prevent deletion if performer is scheduled
+        for performance in schedule.values():
+            if performance["performer_id"] == performer_id:
+                print("Cannot delete performer. They are scheduled for a performance.")
+                return
+
+        del performers[performer_id]
+        print("Performer deleted successfully.")
+
+    else:
+        print("Performer not found.")
