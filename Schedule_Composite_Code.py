@@ -332,3 +332,38 @@ def add_performance():
     
     next_schedule_id += 1
     
+# Viewing the schedule
+
+def view_schedule():
+    
+    if not schedule:
+        print("No performances scheduled.")
+        return
+
+    print("\n===== PERFORMANCESCHEDULE =====")
+    
+    # Sort performances by date and start time
+    sorted_schedule = sorted(
+        schedule.items(),
+        key=lambda item: (
+            item[1]["date"],
+            item[1]["start_time"]       
+        )
+    )
+    
+    for performance_id, details in sorted_schedule:
+        
+        performer_details = performers[details["performer_id"]]
+        stage_details = stages[details["stage_id"]]
+        
+        print("\nSchedule ID:", performance_id)
+        print("Performer:", performer_details["name"])
+        print("Genre:", performer_details["genre"])
+        print("Stage:", stage_details["stage_name"])
+        print("Capacity:", stage_details["capacity"])
+        print("Location:", stage_details["location"])
+        print("Date:", details["date"])
+        print("Start Time:", details["start_time"])
+        print("End Time:", details["end_time"])
+        
+        print("-----------------------------")
