@@ -1,0 +1,96 @@
+
+from datetime import datetime
+
+# Global Data
+performers = {}
+stages = {}
+schedule = {}
+
+next_performer_id = 1
+next_stage_id = 1
+next_schedule_id = 1
+
+# Performer Management
+
+def add_performer():
+    global next_performer_id
+    name = input("Enter performer name: ")
+    genre = input("Enter music genre: ")
+    contact = input("Enter contact information: ")
+    
+    performers[next_performer_id] = {
+        'name': name,
+        'genre': genre,
+        'contact': contact
+    }
+    
+    print("Performer successfully added")
+    print("Performer ID:", next_performer_id)
+    next_performer_id += 1
+    
+# viewing performers
+
+def view_performers():
+    if not performers:
+        print("No performers available.")
+        return
+
+    print("\n===== PERFORMERS =====")
+    
+    for performer_id, details in performers.items():
+        print("\nPerformer ID:", performer_id)
+        print("Name:", details["name"])
+        print("Genre:", details["genre"])
+        print("Contact:", details["contact"])
+        
+# Updating performers
+
+def update_performer():
+    
+    view_performers()
+    
+    try:
+        performer_id = int(input("Enter performer ID to update: "))
+        
+    except ValueError:
+        print("Invalid input. Please enter a valid performer ID.")
+        return
+    
+    if performer_id not in performers:
+        print("Performer not found.")
+        return
+    
+    if performer_id in performers:
+        
+        performers[performer_id]["name"] = input("Enter new name (leave blank to keep current): ") or performers[performer_id]["name"]
+        performers[performer_id]["genre"] = input("Enter new genre (leave blank to keep current): ") or performers[performer_id]["genre"]
+        performers[performer_id]["contact"] = input("Enter new contact information (leave blank to keep current): ") or performers[performer_id]["contact"]
+        
+        print("Performer updated successfully.")
+        
+# Deleting performers
+    
+def delete_performer():
+    
+    view_performers()
+    
+    try:
+        performer_id = int(input("Enter performer ID to delete: "))
+        
+    except ValueError:
+        print("Invalid input. Please enter a valid performer ID.")
+        return
+    
+    if performer_id in performers:
+
+        # prevent deletion if performer is scheduled
+        for performance in schedule.values():
+            if performance["performer_id"] == performer_id:
+                print("Cannot delete performer. They are scheduled for a performance.")
+                return
+
+        del performers[performer_id]
+        print("Performer deleted successfully.")
+
+    else:
+        print("Performer not found.")
