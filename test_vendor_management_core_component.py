@@ -20,4 +20,11 @@ def test_delete_vendor():
     
     #Check vendor has been removed
     assert "Pizza Palace" not in vendor_management_core_component.vendors 
-        
+    
+def test_view_vendor():
+    vendor_management_core_component.vendors["Pizza Palace"] = {
+        "food": "Pizza",
+        "location": "Pitch 1"
+    } 
+    
+    vendor_management_core_component.view_vendor()
