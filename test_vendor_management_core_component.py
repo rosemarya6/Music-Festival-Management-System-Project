@@ -6,3 +6,18 @@ def test_add_vendor():
     assert "Pizza Palace" in vendor_management_core_component.vendors
     assert vendor_management_core_component.vendors["Pizza Palace"]["food"] == "Pizza"
     assert vendor_management_core_component.vendors["Pizza Palace"]["location"] == "Pitch A"
+
+def test_delete_vendor():
+    #Add a vendor first so there is something to delete
+    vendor_management_core_component.vendors["Pizza Palace"] = {
+        "food": "Pizza",
+        "location": "Pitch A"
+        
+    }
+    
+    #Call the function
+    vendor_management_core_component.delete_vendor()
+    
+    #Check vendor has been removed
+    assert "Pizza Palace" not in vendor_management_core_component.vendors 
+        

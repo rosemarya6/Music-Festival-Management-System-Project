@@ -1,5 +1,6 @@
 vendors = {}
 
+#Adding a vendor
 def add_vendor():
     name = input("Enter vendor name: ")
     food = input("Enter type of food: ")
@@ -9,3 +10,5 @@ def add_vendor():
     print("Name", name)
     print("Food", food)
     print("Location", location) 
+    
+#Deleting a vendor 
