@@ -300,5 +300,21 @@ def add_performance():
     if end_time <= start_time:
         print("End time must be after start time.")
         return
+
+    # Check for scheduling conflicts
+    conflicts = check_conflicts(
+        performer_id,
+        stage_id,
+        date,
+        start_time,
+        end_time
+    )
     
+    if conflicts:
+        print("\nScheduling conflicts detected:")
+        
+        for conflict in conflicts:
+            print("-", conflict)
+            
+        return
     
