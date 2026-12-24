@@ -127,3 +127,17 @@ def add_stage():
     next_stage_id += 1
     
 # Viewing stages
+
+def view_stages():
+    
+    if not stages:
+        print("No stages available.")
+        return
+
+    print("\n===== STAGES =====")
+    
+    for stage_id, details in stages.items():
+        print("\nStage ID:", stage_id)
+        print("Stage Name:", details["stage_name"])
+        print("Capacity:", details["capacity"])
+        print("Location:", details["location"])
