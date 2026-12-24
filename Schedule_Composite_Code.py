@@ -94,3 +94,34 @@ def delete_performer():
 
     else:
         print("Performer not found.")
+        
+# Stage Management
+
+def add_stage():
+    global next_stage_id
+    
+    stage_name = input("Enter stage name: ")
+    
+    try:
+        capacity = int(input("Enter stage capacity: "))
+        
+        if capacity <= 0:
+            print("Capacity must be greater than 0.")
+            return
+        
+    except ValueError:
+        print("Invalid input. Please enter a valid number for capacity.")
+        return
+    
+    location = input("Enter stage location: ")
+    
+    stages[next_stage_id] = {
+        "stage_name": stage_name,
+        "capacity": capacity,
+        "location": location
+    }
+    
+    print("Stage successfully added")
+    print("Stage ID:", next_stage_id)
+    
+    next_stage_id += 1
