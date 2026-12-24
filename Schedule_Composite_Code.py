@@ -310,26 +310,35 @@ def add_performance():
         end_time
     )
     
+        # Check for scheduling conflicts
+    conflicts = check_conflicts(
+        performer_id,
+        stage_id,
+        date,
+        start_time,
+        end_time
+    )
+
     if conflicts:
         print("\nScheduling conflicts detected:")
-        
+
         for conflict in conflicts:
             print("-", conflict)
-            
+
         return
-    
- # Store the performance in the schedule
-        schedule[next_schedule_id] = {
+
+    # Store the performance in the schedule
+    schedule[next_schedule_id] = {
         "performer_id": performer_id,
         "stage_id": stage_id,
         "date": date,
         "start_time": start_time,
         "end_time": end_time
     }
-    
+
     print("\nPerformance scheduled successfully.")
     print("Schedule ID:", next_schedule_id)
-    
+
     next_schedule_id += 1
     
 # Viewing the schedule
@@ -512,6 +521,3 @@ def main_menu():
 #Run Program
 if __name__ == "__main__":
     main_menu()
-from datetime import datetime
-        
-
