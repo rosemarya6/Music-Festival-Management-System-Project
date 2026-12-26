@@ -63,7 +63,7 @@ while True:
     print("---Vendor Management System---")
     print("1. Add a Vendor")
     print("2. Delete a Vendor")
-    print("3. View Vendors")
+    print("3. View all Vendors")
     print("4. Update a Vendor")
     print("5. Exit Vendor Management System")
     choice = input("Enter a choice: ")
