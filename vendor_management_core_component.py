@@ -27,7 +27,14 @@ def view_vendor():
     for name in vendors:
         print(name, "|", vendors[name]["food"], "|", vendors[name]["location"])
     
-
+def update_vendor():
+    name = input("Enter vendor name")
+    if name in vendors:
+        vendors[name]["food"] = input("Enter new food")
+    else:
+        print("Vendor not found.")
+        
+        
     
         
 
