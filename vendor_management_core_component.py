@@ -27,6 +27,8 @@ def view_vendor():
     for name in vendors:
         print(name, "|", vendors[name]["food"], "|", vendors[name]["location"])
     
+
+    
         
 
               
