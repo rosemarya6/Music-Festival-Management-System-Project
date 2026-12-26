@@ -31,6 +31,8 @@ def update_vendor():
     name = input("Enter vendor name")
     if name in vendors:
         vendors[name]["food"] = input("Enter new food")
+        vendors[name]["location"] = input("Enter location")
+    
     else:
         print("Vendor not found.")
         
