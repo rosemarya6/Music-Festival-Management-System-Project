@@ -167,4 +167,8 @@ def ticket_sales_menu():
         else:
             print("Invalid choice. Please enter a number between 1 and 5.")
             
-ticket_sales_menu()
+if __name__ == "__main__":
+    try:
+        ticket_sales_menu()
+    finally:
+        conn.close()
