@@ -62,8 +62,12 @@ def record_sale():
                 
                 conn.commit()
                 
+                print("Sale recorded successfully!")
                 print("Ticket found:", ticket[1])
+                print(f"Quantity purchased: {quantity}")
                 print(f"Total price: £{total_price:.2f}")
+                
+                return total_price
                 
         else:
             print(f"Ticket ID {ticket_id} not found.")
