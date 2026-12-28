@@ -53,6 +53,15 @@ def record_sale():
                 
                 conn.commit()
                 
+                cursor.execute(
+                    """INSERT INTO sales
+                    (ticket_id, quantity, total_price)
+                    VALUES (?, ?, ?)""",
+                    (ticket_id, quantity, total_price)
+                )
+                
+                conn.commit()
+                
                 print("Ticket found:", ticket[1])
                 print(f"Total price: £{total_price:.2f}")
                 
@@ -61,5 +70,5 @@ def record_sale():
         
     except ValueError:
         print("Please enter a valid numerical ticket ID and quantity.")
-        
+
 record_sale()
