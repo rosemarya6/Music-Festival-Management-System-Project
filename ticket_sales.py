@@ -96,4 +96,18 @@ def view_sales():
     else:
         print("No sales recorded yet.")
             
-view_sales()
+# Function to calculate total revenue
+def total_revenue():
+    print("\n--- TOTAL SALES REVENUE ---")
+    
+    cursor.execute("SELECT SUM(total_price) FROM sales")
+    revenue = cursor.fetchone()[0]
+    
+    if revenue is not None:
+        print(f"Total Revenue: £{revenue:.2f}")
+        return revenue
+    else:
+        print("No sales recorded yet.")
+        return 0
+    
+total_revenue()
