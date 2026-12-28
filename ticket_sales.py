@@ -75,4 +75,25 @@ def record_sale():
     except ValueError:
         print("Please enter a valid numerical ticket ID and quantity.")
 
-record_sale()
+# Function to view all sales
+def view_sales():
+    print("\n--- VIEW TICKET SALES ---")
+    
+    cursor.execute("SELECT * FROM sales")
+    sales = cursor.fetchall()
+    
+    if sales:
+        for sale in sales:
+            print("--------------------------")
+            print(f"Sale ID: {sale[0]}")
+            print(f"Ticket ID: {sale[1]}")
+            print(f"Quantity: {sale[2]}")
+            print(f"Total Price: £{sale[3]:.2f}")
+            
+        print("--------------------------")
+        print(f"Total number of sales: {len(sales)}")
+            
+    else:
+        print("No sales recorded yet.")
+            
+view_sales()
