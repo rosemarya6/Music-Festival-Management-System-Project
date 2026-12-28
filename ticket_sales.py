@@ -4,7 +4,7 @@
 import sqlite3
 
 # Connect to existing festival database
-conn = sqlite3.connect('festival.db')
+conn = sqlite3.connect('music_festival.db')
 cursor = conn.cursor()
 
 # Create sales table
@@ -20,3 +20,28 @@ CREATE TABLE IF NOT EXISTS sales (
 conn.commit()
 
 print("Ticket Sales database connected successfully.")
+
+# Function to record a ticket sale
+def record_sale():
+    print("\n--- Record Ticket Sale ---")
+    
+    try: 
+        ticket_id = int(input("Enter ticket ID: ").strip())
+        quantity = int(input("Enter quantity sold: ").strip())
+        
+        cursor.execute(
+            "SELECT * FROM tickets WHERE ticket_id = ?",
+            (ticket_id,)
+        )
+        
+        ticket = cursor.fetchone()
+        
+        if ticket:
+            print("Ticket found.", ticket[1])
+        else:
+            print(f"Ticket ID {ticket_id} not found.")
+        
+    except ValueError:
+        print("Please enter a valid numerical ticket ID and quantity.")
+        
+record_sale()
