@@ -44,7 +44,10 @@ def record_sale():
                 print("Insufficient tickets available.")
                 
             else:
+                total_price = quantity * ticket[2]
+                
                 print("Ticket found:", ticket[1])
+                print(f"Total price: £{total_price:.2f}")
                 
         else:
             print(f"Ticket ID {ticket_id} not found.")
