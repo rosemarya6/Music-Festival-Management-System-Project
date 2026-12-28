@@ -37,7 +37,15 @@ def record_sale():
         ticket = cursor.fetchone()
         
         if ticket:
-            print("Ticket found.", ticket[1])
+            if quantity <= 0:
+                print("Quantity must be greater than zero.")
+                
+            elif quantity > ticket[3]:
+                print("Insufficient tickets available.")
+                
+            else:
+                print("Ticket found:", ticket[1])
+                
         else:
             print(f"Ticket ID {ticket_id} not found.")
         
