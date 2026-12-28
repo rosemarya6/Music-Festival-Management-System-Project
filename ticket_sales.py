@@ -141,4 +141,30 @@ def search_sales():
     except ValueError:
         print("Please enter a valid numerical ticket ID.")
         
-search_sales()
+# Ticket Sales Menu
+def ticket_sales_menu():
+    while True:
+        print("\n==== TICKET SALES MENU ====")
+        print("1. Record Ticket Sale")
+        print("2. View Ticket Sales")
+        print("3. Calculate Total Revenue")
+        print("4. Search Ticket Sales")
+        print("5. Exit")
+        
+        choice = input("Enter your choice (1-5): ").strip()
+        
+        if choice == '1':
+            record_sale()
+        elif choice == '2':
+            view_sales()
+        elif choice == '3':
+            total_revenue()
+        elif choice == '4':
+            search_sales()
+        elif choice == '5':
+            print("Exiting Ticket Sales Menu.")
+            break
+        else:
+            print("Invalid choice. Please enter a number between 1 and 5.")
+            
+ticket_sales_menu()
