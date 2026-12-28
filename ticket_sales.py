@@ -46,6 +46,13 @@ def record_sale():
             else:
                 total_price = quantity * ticket[2]
                 
+                cursor.execute(
+                    "UPDATE tickets SET quantity = quantity - ? WHERE ticket_id = ?",
+                    (quantity, ticket_id)
+                )
+                
+                conn.commit()
+                
                 print("Ticket found:", ticket[1])
                 print(f"Total price: £{total_price:.2f}")
                 
