@@ -110,4 +110,35 @@ def total_revenue():
         print("No sales recorded yet.")
         return 0
     
-total_revenue()
+# Function to search for a sale by sale ID
+def search_sales():
+    print("\n--- SEARCH TICKET SALES ---")
+    
+    try:
+        ticket_id = int(input("Enter ticket ID to search: ").strip())
+        
+        cursor.execute(
+            "SELECT * FROM sales WHERE ticket_id = ?",
+            (ticket_id,)
+        )
+        
+        sales = cursor.fetchall()
+        
+        if sales:
+            for sale in sales:
+                print("--------------------------")
+                print(f"Sale ID: {sale[0]}")
+                print(f"Ticket ID: {sale[1]}")
+                print(f"Quantity: {sale[2]}")
+                print(f"Total Price: £{sale[3]:.2f}")
+                
+            print("--------------------------")
+            print(f"Number of sales found: {len(sales)}")
+                
+        else:
+            print(f"No sales found for ticket ID {ticket_id}.")
+                
+    except ValueError:
+        print("Please enter a valid numerical ticket ID.")
+        
+search_sales()
